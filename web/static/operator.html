@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MetroFind — кабинет оператора" />
+  <title>MetroFind — кабинет оператора</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand__mark">M</span><span>MetroFind</span></a>
+    <a class="header-link" href="/">Публичный сервис</a>
+  </header>
+
+  <main class="operator-shell">
+    <section class="operator-hero">
+      <div>
+        <p class="section-kicker">Операторский контур · демо</p>
+        <h1>Кабинет найденных вещей</h1>
+        <p>Добавляйте вещи, просматривайте заявки, проверяйте кандидатов и отправляйте пользователю безопасный ответ по заявке.</p>
+      </div>
+      <button id="reload-button" class="secondary-button" type="button">Обновить данные</button>
+    </section>
+    <p id="operator-status" class="operator-status" aria-live="polite"></p>
+
+    <section class="operator-card" aria-labelledby="add-item-title">
+      <h2 id="add-item-title">Добавить найденную вещь</h2>
+      <p>После добавления вещь сразу участвует в поиске по станции и ближайшим узлам.</p>
+      <form id="found-item-form" class="operator-form" novalidate>
+        <div class="field-grid">
+          <div><label for="found-date">Дата <span class="required">*</span></label><input id="found-date" type="date" required /></div>
+          <div><label for="item-station">Станция <span class="required">*</span></label><input id="item-station" list="operator-stations-list" placeholder="Начните вводить название" autocomplete="off" required disabled /><datalist id="operator-stations-list"></datalist></div>
+        </div>
+        <div class="field-grid">
+          <div><label for="item-category">Категория <span class="required">*</span></label><input id="item-category" placeholder="Например, рюкзак" required /></div>
+          <div><label for="item-color">Цвет <span class="required">*</span></label><input id="item-color" placeholder="Например, черный" required /></div>
+        </div>
+        <div><label for="item-location">Где найдено <span class="required">*</span></label><input id="item-location" placeholder="Например, вагон поезда" required /></div>
+        <div><label for="item-brand">Бренд</label><input id="item-brand" placeholder="Например, Nike" /></div>
+        <div><label for="item-description">Описание <span class="required">*</span></label><textarea id="item-description" maxlength="1500" placeholder="Отличительные признаки и содержимое" required></textarea></div>
+        <div><label for="item-keywords">Ключевые слова</label><input id="item-keywords" placeholder="рюкзак, синий, ноутбук" /></div>
+        <button type="submit" id="item-submit">Добавить вещь</button>
+      </form>
+      <p id="operator-message" class="operator-message"></p>
+    </section>
+
+    <section class="operator-table-card" aria-labelledby="items-title">
+      <div class="requests-heading">
+        <div>
+          <h2 id="items-title">Найденные вещи</h2>
+          <p>Публичный поиск использует только записи со статусом <code>stored</code>.</p>
+        </div>
+        <form id="item-search-form" class="request-search" novalidate>
+          <label for="item-id-search">Найти вещь по ID</label>
+          <div class="request-search__controls">
+            <input id="item-id-search" type="search" autocomplete="off" spellcheck="false" placeholder="Например, 24" inputmode="numeric" pattern="[0-9]+" />
+            <button id="item-search-button" type="submit">Найти</button>
+            <button id="item-search-reset" class="secondary-button" type="button">Все вещи</button>
+          </div>
+        </form>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ID</th><th>Вещь</th><th>Дата и станция</th><th>Место</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody id="items-table-body"><tr><td colspan="6">Загружаем данные.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="operator-table-card" aria-labelledby="requests-title">
+      <div class="requests-heading">
+        <div>
+          <h2 id="requests-title">Заявки пользователей</h2>
+          <p>Оператор видит заявку, внутренние кандидаты и может прямо в строке оставить ответ пользователю.</p>
+        </div>
+        <form id="request-search-form" class="request-search" novalidate>
+          <label for="request-id-search">Найти заявку по ID</label>
+          <div class="request-search__controls">
+            <input id="request-id-search" type="search" autocomplete="off" spellcheck="false" placeholder="Например, 4839207" inputmode="numeric" pattern="[0-9]{5,10}" minlength="5" maxlength="10" />
+            <button id="request-search-button" type="submit">Найти</button>
+            <button id="request-search-reset" class="secondary-button" type="button">Все заявки</button>
+          </div>
+        </form>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Время</th><th>Описание и ID</th><th>Дата и станция</th><th>Статус</th><th>Подходящие товары</th><th>Ответ пользователю</th></tr></thead>
+        <tbody id="requests-table-body"><tr><td colspan="6">Загружаем данные.</td></tr></tbody>
+      </table></div>
+    </section>
+  </main>
+  <script src="/operator.js" defer></script>
+</body>
+</html>

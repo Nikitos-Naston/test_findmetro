@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MetroFind — сервис поиска потерянных вещей в метро" />
+  <title>MetroFind — поиск потерянных вещей</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="MetroFind, главная"><span class="brand__mark">M</span><span>MetroFind</span></a>
+    <a class="header-link" href="/operator.html">Кабинет оператора</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow__dot"></span> ДЕМО-СЕРВИС · ДАННЫЕ СИНТЕТИЧЕСКИЕ</div>
+      <h1 id="page-title">Поиск потерянных вещей в метро</h1>
+      <p class="hero__lead">Опишите вещь, укажите дату и станцию. Сервис зарегистрирует заявку и сообщит, есть ли в базе возможные совпадения.</p>
+      <div class="hero__chips" aria-label="Возможности сервиса">
+        <span>Поиск по описанию</span><span>Станция и соседние узлы</span><span>Проверка оператором</span>
+      </div>
+    </section>
+
+    <section class="search-card" aria-labelledby="form-title">
+      <div class="section-title">
+        <span class="step">01</span>
+        <div>
+          <h2 id="form-title">Подайте заявку</h2>
+          <p>Добавьте отличительные признаки: цвет, бренд, материал, содержимое, чехол или наклейку.</p>
+        </div>
+      </div>
+
+      <form id="search-form" novalidate>
+        <div class="form-field form-field--wide">
+          <label for="description">Описание вещи <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="6" maxlength="1500" placeholder="Например: темно-синий рюкзак Nike, внутри был ноутбук в сером чехле" required></textarea>
+          <div class="field-note"><span>Минимум 3 символа</span><span id="description-counter">0 / 1500</span></div>
+        </div>
+        <div class="field-grid">
+          <div class="form-field">
+            <label for="lost-date"><span class="label-step">02</span> Дата потери <span class="required" aria-hidden="true">*</span></label>
+            <input id="lost-date" name="lost-date" type="date" required />
+          </div>
+          <div class="form-field">
+            <label for="station"><span class="label-step">03</span> Станция <span class="required" aria-hidden="true">*</span></label>
+            <input id="station" name="station" list="stations-list" placeholder="Начните вводить название" autocomplete="off" required disabled />
+            <datalist id="stations-list"></datalist>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-button"><span>Проверить заявку</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="secondary-button" id="sample-button" disabled>Заполнить пример</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-section" class="result-section" aria-live="polite" hidden>
+      <div class="section-title result-section__title">
+        <span class="step">04</span>
+        <div>
+          <h2>Статус заявки</h2>
+          <p id="result-message"></p>
+        </div>
+      </div>
+      <div id="request-id" class="request-id" hidden></div>
+      <div id="result-list" class="result-list"></div>
+    </section>
+
+    <section class="request-status-card" aria-labelledby="reply-check-title">
+      <div class="section-title">
+        <span class="step">05</span>
+        <div>
+          <h2 id="reply-check-title">Проверить ответ оператора</h2>
+          <p>Введите номер заявки из 5–10 цифр. Здесь показываются только её статус и ответ оператора — без сведений о найденных вещах.</p>
+        </div>
+      </div>
+      <form id="reply-check-form" class="reply-check-form" novalidate>
+        <label for="reply-request-id">Номер заявки</label>
+        <div class="reply-check-form__controls">
+          <input id="reply-request-id" type="search" autocomplete="off" spellcheck="false" placeholder="Например, 4839207" inputmode="numeric" pattern="[0-9]{5,10}" minlength="5" maxlength="10" />
+          <button type="submit" class="secondary-button">Проверить ответ</button>
+        </div>
+      </form>
+      <div id="reply-check-result" class="reply-check-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>MetroFind · учебный демонстрационный сервис</span><a href="/operator.html">Перейти в кабинет оператора</a></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
